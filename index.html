@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Cancel.exe – The Uncancelable Prank</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Pastel SaaS Theme
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --pastel-blue: #EBF3FA;
+      --pastel-blue-border: #D2E3F3;
+      --pastel-blue-accent: #4A89DC;
+      --muted-lavender: #EFEAF8;
+      --lavender-border: #DDD2F0;
+      --lavender-accent: #7C69C4;
+      --subtle-pink: #F9E6EE;
+      --pink-accent: #E8799B;
+      --pink-accent-hover: #DC6489;
+      --soft-mint: #E3F5ED;
+      --mint-border: #C3E8D8;
+      --mint-accent: #2E8B6E;
+      --text-navy: #1E293B;
+      --text-slate: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --shadow-card: 0 20px 45px -15px rgba(30, 41, 59, 0.08), 0 4px 16px -4px rgba(30, 41, 59, 0.04);
+      --shadow-btn: 0 8px 20px -4px rgba(232, 121, 155, 0.38);
+      --radius-card: 24px;
+      --radius-box: 16px;
+      --radius-pill: 9999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* ==========================================================================
+       Base Reset & Responsive Layout
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-navy);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100dvh;
+      padding: 16px;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 14%, var(--pastel-blue) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--muted-lavender) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, var(--soft-mint) 0%, transparent 45%);
+    }
+
+    /* Ambient Soft Floating Shapes */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(48px);
+      opacity: 0.65;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: var(--pastel-blue);
+      top: -60px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: var(--muted-lavender);
+      bottom: -80px;
+      right: -60px;
+    }
+
+    /* ==========================================================================
+       Header & Brand Identity
+       ========================================================================== */
+    .app-header {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-top: 8px;
+      z-index: 2;
+    }
+
+    .top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--pastel-blue-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-navy);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pastel-blue-accent), var(--lavender-accent));
+      box-shadow: 0 0 0 3px var(--pastel-blue);
+    }
+
+    .sim-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--soft-mint);
+      border: 1px solid var(--mint-border);
+      color: var(--mint-accent);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .brand-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-slate);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Main SaaS Processing Card
+       ========================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 580px;
+      margin: auto 0;
+      z-index: 2;
+      padding: 12px 0;
+    }
+
+    .saas-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px 20px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 520px) {
+      .saas-card {
+        padding: 32px 32px 26px;
+      }
+    }
+
+    /* Subtle top accent bar */
+    .saas-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pastel-blue-accent), var(--lavender-accent), var(--pink-accent));
+    }
+
+    /* View Switching (Active Processing vs Reveal Finale) */
+    .view-section {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .view-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* Card Top Header */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .task-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pastel-blue), var(--muted-lavender));
+      border: 1px solid var(--pastel-blue-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--lavender-accent);
+    }
+
+    .task-spinner {
+      animation: spinSlow 4s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .card-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-heading {
+      font-size: 1.2rem;
+      font-weight: 750;
+      color: var(--text-navy);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 520px) {
+      .card-heading {
+        font-size: 1.35rem;
+      }
+    }
+
+    .file-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      padding: 2px 8px;
+      border-radius: 8px;
+      color: var(--text-slate);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--subtle-pink);
+      border: 1px solid #F3CBD9;
+      color: #C2466E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink-accent);
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Progress Bar Section */
+    .progress-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-box);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-slate);
+    }
+
+    .progress-percent {
+      font-family: var(--font-mono);
+      color: var(--text-navy);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--pastel-blue);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 24%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--pastel-blue-accent), var(--lavender-accent), var(--pink-accent));
+      transition: width 0.35s ease;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 1.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Dynamic Funny Status Banner */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pastel-blue);
+      border: 1px solid var(--pastel-blue-border);
+      border-radius: var(--radius-box);
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      min-height: 50px;
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .status-banner.teasing {
+      background: var(--subtle-pink);
+      border-color: #F3CBD9;
+    }
+
+    .status-banner.pop {
+      transform: scale(1.015);
+    }
+
+    .status-emoji {
+      font-size: 1.2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-navy);
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       Interactive Runaway Button Arena
+       ========================================================================== */
+    .button-arena {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+      border: 1.5px dashed #CBD5E1;
+      border-radius: var(--radius-box);
+      overflow: hidden;
+      touch-action: none; /* Prevents accidental page scroll on mobile touch chase */
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (min-width: 520px) {
+      .button-arena {
+        height: 210px;
+      }
+    }
+
+    .arena-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    /* Runaway Cancel Button */
+    .cancel-btn {
+      position: absolute;
+      top: 0;
+      left: 0;
+      min-width: 124px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink-accent), #DF668C);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-btn);
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform;
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+      z-index: 5;
+    }
+
+    .cancel-btn:hover {
+      background: linear-gradient(135deg, var(--pink-accent-hover), #D4547D);
+    }
+
+    .cancel-btn:focus-visible {
+      outline: 3px solid var(--lavender-accent);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       Prank Completion / Reveal Screen
+       ========================================================================== */
+    .reveal-container {
+      text-align: center;
+      padding: 10px 4px 6px;
+      position: relative;
+    }
+
+    .confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .reveal-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reveal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--soft-mint);
+      border: 1px solid var(--mint-border);
+      color: var(--mint-accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    .reveal-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      animation: bounceCelebrate 0.9s ease infinite alternate;
+    }
+
+    @keyframes bounceCelebrate {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-7px) scale(1.06); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .reveal-title {
+      font-size: 1.65rem;
+      font-weight: 850;
+      color: var(--text-navy);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 8px;
+      animation: popIn 0.5s 0.08s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    @media (min-width: 520px) {
+      .reveal-title {
+        font-size: 2rem;
+      }
+    }
+
+    .reveal-subtitle {
+      font-size: 1rem;
+      color: var(--text-slate);
+      font-weight: 500;
+      margin-bottom: 20px;
+      max-width: 400px;
+    }
+
+    /* Fun Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-box);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-card.lavender {
+      background: var(--muted-lavender);
+      border-color: var(--lavender-border);
+    }
+
+    .stat-card.blue {
+      background: var(--pastel-blue);
+      border-color: var(--pastel-blue-border);
+    }
+
+    .stat-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-navy);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-slate);
+    }
+
+    .reassurance-note {
+      font-size: 0.82rem;
+      color: var(--mint-accent);
+      background: var(--soft-mint);
+      border: 1px solid var(--mint-border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    /* Stationary Restart Button */
+    .restart-btn {
+      min-height: 48px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pastel-blue-accent), var(--lavender-accent));
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px -6px rgba(124, 105, 196, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 26px -6px rgba(124, 105, 196, 0.5);
+    }
+
+    .restart-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .app-footer {
+      width: 100%;
+      max-width: 580px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 8px 0 4px;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Pastel Orbs -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Brand Header (Looks like a genuine Cloud Workspace Cleanup Utility) -->
+  <header class="app-header">
+    <div class="top-badges">
+      <div class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CloudVault Sync</span>
+      </div>
+      <div class="sim-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span>Auto-Cleanup Active</span>
+      </div>
+    </div>
+    <p class="brand-subtitle">Workspace Storage Optimization &amp; Drive Manager</p>
+  </header>
+
+  <!-- Main Prank Card -->
+  <main class="main-container">
+    <section class="saas-card" aria-live="polite">
+      <!-- ACTIVE PROCESSING VIEW -->
+      <div id="activeView" class="view-section">
+        <div class="card-header">
+          <div class="task-icon-wrap" aria-hidden="true">
+            <svg class="task-spinner" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+          </div>
+          <div class="card-title-group">
+            <h1 class="card-heading">Deleting your files permanently...</h1>
+            <div class="file-meta">
+              <span id="batchCounter">Item 14 of 1,280</span>
+              <span>•</span>
+              <span id="fakeFileName" class="file-chip">Camera_Roll_Backup_2025.zip</span>
+            </div>
+          </div>
+          <div class="live-status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>In Progress</span>
+          </div>
+        </div>
+
+        <!-- Fake Progress Bar -->
+        <div class="progress-box">
+          <div class="progress-labels">
+            <span id="progressStage">Removing selected folders from drive...</span>
+            <span id="progressPercent" class="progress-percent">18%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" id="progressBarRole">
+            <div id="progressFill" class="progress-fill" style="width: 18%;"></div>
+          </div>
+        </div>
+
+        <!-- Dynamic Status Message Banner -->
+        <div id="statusBanner" class="status-banner">
+          <span id="statusEmoji" class="status-emoji" aria-hidden="true">🗂️</span>
+          <p id="statusText" class="status-text">Clearing Documents, Photos, and Downloads...</p>
+        </div>
+
+        <!-- Runaway Cancel Button Arena -->
+        <div id="buttonArena" class="button-arena">
+          <button id="cancelBtn" type="button" class="cancel-btn" aria-label="Cancel file deletion">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Cancel</span>
+          </button>
+          <span class="arena-hint" id="arenaHint">Click Cancel to stop deletion immediately</span>
+        </div>
+      </div>
+
+      <!-- PRANK REVEAL VIEW -->
+      <div id="revealView" class="view-section view-hidden">
+        <div class="reveal-container">
+          <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+          <div class="reveal-content">
+            <div class="reveal-badge">✨ Gotcha!</div>
+            <div class="reveal-emoji" aria-hidden="true">😂🎉</div>
+            <h2 class="reveal-title">HAHA! YOU GOT PRANKED!</h2>
+            <p class="reveal-subtitle">You just spent your time chasing a button!</p>
+
+            <div class="stats-grid">
+              <div class="stat-card lavender">
+                <div id="finalAttempts" class="stat-value">8</div>
+                <div class="stat-label">Button Dodges</div>
+              </div>
+              <div class="stat-card blue">
+                <div id="finalTime" class="stat-value">6.4s</div>
+                <div class="stat-label">Time Spent Chasing</div>
+              </div>
+            </div>
+
+            <div class="reassurance-note">
+              🛡️ Relax! Zero real files were accessed or deleted. This was 100% a harmless browser prank.
+            </div>
+
+            <button id="restartBtn" type="button" class="restart-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Restart Prank</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    CloudVault Sync v4.2 • Automated Storage Cleanup Service
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         Configuration & Realistic-Looking File Content Pools
+         ======================================================================== */
+      const MAX_DODGE_ATTEMPTS = 8;
+      const AUTO_FINISH_SECONDS = 26;
+      const ARENA_PADDING = 12;
+
+      const FAKE_FILES = [
+        "Camera_Roll_Backup_2025.zip",
+        "Personal_Documents_Folder.tar",
+        "WhatsApp_Media_Archive.zip",
+        "Saved_Passwords_Export.csv",
+        "Desktop_Projects_Final.rar",
+        "Gallery_Favorites_HD.iso",
+        "Downloads_2024_2026.zip",
+        "Important_Notes_Backup.pdf"
+      ];
+
+      const PROGRESS_STAGES = [
+        "Removing selected folders from drive...",
+        "Purging cached media & backups...",
+        "Wiping local & synced directories...",
+        "Clearing recycle bin & snapshots...",
+        "Finalizing permanent file removal..."
+      ];
+
+      const ATTEMPT_MESSAGES = [
+        { emoji: "👀", text: "Are you trying to cancel?" },
+        { emoji: "😏", text: "Nice try!" },
+        { emoji: "⚡", text: "You almost got me!" },
+        { emoji: "🏃", text: "Stop chasing me!" },
+        { emoji: "🚀", text: "I am faster than you!" },
+        { emoji: "😤", text: "Okay, this is getting personal!" },
+        { emoji: "🛡️", text: "Too slow! Files are still deleting..." },
+        { emoji: "🎯", text: "404: Cancel button not caught!" }
+      ];
+
+      /* ========================================================================
+         DOM References
+         ======================================================================== */
+      const activeView = document.getElementById("activeView");
+      const revealView = document.getElementById("revealView");
+      const buttonArena = document.getElementById("buttonArena");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const arenaHint = document.getElementById("arenaHint");
+
+      const batchCounter = document.getElementById("batchCounter");
+      const fakeFileName = document.getElementById("fakeFileName");
+
+      const progressStage = document.getElementById("progressStage");
+      const progressPercent = document.getElementById("progressPercent");
+      const progressFill = document.getElementById("progressFill");
+      const progressBarRole = document.getElementById("progressBarRole");
+
+      const statusBanner = document.getElementById("statusBanner");
+      const statusEmoji = document.getElementById("statusEmoji");
+      const statusText = document.getElementById("statusText");
+
+      const finalAttempts = document.getElementById("finalAttempts");
+      const finalTime = document.getElementById("finalTime");
+      const restartBtn = document.getElementById("restartBtn");
+      const confettiCanvas = document.getElementById("confettiCanvas");
+
+      /* ========================================================================
+         Application State
+         ======================================================================== */
+      const state = {
+        attempts: 0,
+        isComplete: false,
+        btnX: 0,
+        btnY: 0,
+        lastDodgeTimestamp: 0,
+        firstInteractionTimestamp: null,
+        progressValue: 18,
+        itemCount: 14,
+        progressTimer: null,
+        chaseTimeout: null,
+        confettiAnimId: null
+      };
+
+      /* ========================================================================
+         Helper Utilities
+         ======================================================================== */
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getSafeBounds() {
+        const arenaWidth = buttonArena.clientWidth;
+        const arenaHeight = buttonArena.clientHeight;
+        const btnWidth = cancelBtn.offsetWidth || 124;
+        const btnHeight = cancelBtn.offsetHeight || 46;
+
+        const minX = ARENA_PADDING;
+        const maxX = Math.max(minX, arenaWidth - btnWidth - ARENA_PADDING);
+        const minY = ARENA_PADDING;
+        // Leave subtle breathing room above the bottom hint label
+        const maxY = Math.max(minY, arenaHeight - btnHeight - 28);
+
+        return { minX, maxX, minY, maxY, btnWidth, btnHeight, arenaWidth, arenaHeight };
+      }
+
+      function applyButtonPosition(x, y, tiltDeg = 0, scale = 1) {
+        const bounds = getSafeBounds();
+        state.btnX = clamp(x, bounds.minX, bounds.maxX);
+        state.btnY = clamp(y, bounds.minY, bounds.maxY);
+
+        cancelBtn.style.transform =
+          `translate3d(${state.btnX}px, ${state.btnY}px, 0) rotate(${tiltDeg}deg) scale(${scale})`;
+      }
+
+      function centerButtonInitially() {
+        const bounds = getSafeBounds();
+        const centerX = (bounds.arenaWidth - bounds.btnWidth) / 2;
+        const centerY = (bounds.arenaHeight - bounds.btnHeight - 14) / 2;
+        applyButtonPosition(centerX, centerY, 0, 1);
+      }
+
+      /* ========================================================================
+         Progressive Runaway Choreography
+         ======================================================================== */
+      function computeNextPosition(attemptNumber, pointerX, pointerY) {
+        const bounds = getSafeBounds();
+        const rangeX = bounds.maxX - bounds.minX;
+        const rangeY = bounds.maxY - bounds.minY;
+
+        if (rangeX <= 4 && rangeY <= 4) {
+          return { x: bounds.minX, y: bounds.minY };
+        }
+
+        const currentCenterX = state.btnX + bounds.btnWidth / 2;
+        const currentCenterY = state.btnY + bounds.btnHeight / 2;
+
+        // Attempt 1: Small cheeky sidestep
+        if (attemptNumber === 1) {
+          const dirX = currentCenterX > bounds.arenaWidth / 2 ? -1 : 1;
+          const stepX = Math.min(72, Math.max(44, rangeX * 0.28));
+          const stepY = (Math.random() > 0.5 ? 1 : -1) * Math.min(28, rangeY * 0.22);
+          return {
+            x: clamp(state.btnX + dirX * stepX, bounds.minX, bounds.maxX),
+            y: clamp(state.btnY + stepY, bounds.minY, bounds.maxY)
+          };
+        }
+
+        // Attempt 2: Moves a little farther away
+        if (attemptNumber === 2) {
+          const dirX = currentCenterX > bounds.arenaWidth / 2 ? -1 : 1;
+          const dirY = currentCenterY > bounds.arenaHeight / 2 ? -1 : 1;
+          const stepX = Math.min(135, Math.max(75, rangeX * 0.52));
+          const stepY = Math.min(60, Math.max(32, rangeY * 0.45));
+          return {
+            x: clamp(state.btnX + dirX * stepX, bounds.minX, bounds.maxX),
+            y: clamp(state.btnY + dirY * stepY, bounds.minY, bounds.maxY)
+          };
+        }
+
+        // Attempt 3: Cleanly jumps to the opposite side of the arena
+        if (attemptNumber === 3) {
+          const oppositeX = currentCenterX < bounds.arenaWidth / 2
+            ? bounds.maxX - Math.random() * (rangeX * 0.18)
+            : bounds.minX + Math.random() * (rangeX * 0.18);
+          const oppositeY = currentCenterY < bounds.arenaHeight / 2
+            ? bounds.maxY - Math.random() * (rangeY * 0.2)
+            : bounds.minY + Math.random() * (rangeY * 0.2);
+          return { x: oppositeX, y: oppositeY };
+        }
+
+        // Attempt 4+: Unpredictable safe position maximized away from pointer & current spot
+        let bestCandidate = {
+          x: bounds.minX + Math.random() * rangeX,
+          y: bounds.minY + Math.random() * rangeY
+        };
+        let bestScore = -1;
+
+        for (let i = 0; i < 14; i++) {
+          const candX = bounds.minX + Math.random() * rangeX;
+          const candY = bounds.minY + Math.random() * rangeY;
+          const candCenterX = candX + bounds.btnWidth / 2;
+          const candCenterY = candY + bounds.btnHeight / 2;
+
+          const distFromCurrent = Math.hypot(candCenterX - currentCenterX, candCenterY - currentCenterY);
+          const distFromPointer = (typeof pointerX === "number" && typeof pointerY === "number")
+            ? Math.hypot(candCenterX - pointerX, candCenterY - pointerY)
+            : distFromCurrent;
+
+          const score = distFromCurrent * 0.55 + distFromPointer * 0.75;
+          if (score > bestScore) {
+            bestScore = score;
+            bestCandidate = { x: candX, y: candY };
+          }
+        }
+
+        return bestCandidate;
+      }
+
+      function triggerDodge(pointerClientX, pointerClientY) {
+        if (state.isComplete) return;
+
+        const now = performance.now();
+        // Short cooldown prevents double-firing on simultaneous pointerenter + pointerdown
+        if (now - state.lastDodgeTimestamp < 130) return;
+        state.lastDodgeTimestamp = now;
+
+        if (!state.firstInteractionTimestamp) {
+          state.firstInteractionTimestamp = now;
+          startAutoFinishTimer();
+        }
+
+        state.attempts += 1;
+
+        // Check if prank threshold reached
+        if (state.attempts >= MAX_DODGE_ATTEMPTS) {
+          updateHUDForAttempt(state.attempts);
+          // One final quick sidestep before reveal so the user sees the 8th dodge
+          const arenaRect = buttonArena.getBoundingClientRect();
+          const relX = typeof pointerClientX === "number" ? pointerClientX - arenaRect.left : undefined;
+          const relY = typeof pointerClientY === "number" ? pointerClientY - arenaRect.top : undefined;
+          const nextPos = computeNextPosition(state.attempts, relX, relY);
+          applyButtonPosition(nextPos.x, nextPos.y, 6, 1.04);
+
+          setTimeout(() => {
+            if (!state.isComplete) {
+              completePrank();
+            }
+          }, 340);
+          return;
+        }
+
+        const arenaRect = buttonArena.getBoundingClientRect();
+        const relX = typeof pointerClientX === "number" ? pointerClientX - arenaRect.left : undefined;
+        const relY = typeof pointerClientY === "number" ? pointerClientY - arenaRect.top : undefined;
+
+        const nextPos = computeNextPosition(state.attempts, relX, relY);
+        const playfulTilt = (Math.random() - 0.5) * 10;
+        applyButtonPosition(nextPos.x, nextPos.y, playfulTilt, 1.05);
+
+        // Settle rotation smoothly back to 0deg
+        setTimeout(() => {
+          if (!state.isComplete) {
+            applyButtonPosition(state.btnX, state.btnY, 0, 1);
+          }
+        }, 240);
+
+        updateHUDForAttempt(state.attempts);
+      }
+
+      function updateHUDForAttempt(attemptCount) {
+        const msgIndex = Math.min(attemptCount - 1, ATTEMPT_MESSAGES.length - 1);
+        const entry = ATTEMPT_MESSAGES[msgIndex];
+
+        statusEmoji.textContent = entry.emoji;
+        statusText.textContent = entry.text;
+        statusBanner.classList.add("teasing", "pop");
+        setTimeout(() => statusBanner.classList.remove("pop"), 220);
+
+        if (attemptCount === 1) {
+          arenaHint.textContent = "Oops, missed! Try again...";
+        } else if (attemptCount >= 3) {
+          arenaHint.textContent = "Too slow! Keep trying...";
+        }
+      }
+
+      /* ========================================================================
+         Unified Pointer Events (Desktop Mouse Proximity + Mobile Touch)
+         ======================================================================== */
+      // 1. Direct touch / click / hover enter on the button itself
+      cancelBtn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") {
+          triggerDodge(e.clientX, e.clientY);
+        }
+      });
+
+      cancelBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerDodge(e.clientX, e.clientY);
+      });
+
+      // Fallback click handler (e.g., keyboard Enter/Space or ultra-fast click)
+      cancelBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!state.isComplete) {
+          if (state.attempts >= MAX_DODGE_ATTEMPTS - 1) {
+            state.attempts += 1;
+            completePrank();
+          } else {
+            triggerDodge(e.clientX, e.clientY);
+          }
+        }
+      });
+
+      // 2. Desktop mouse proximity detection inside the arena
+      buttonArena.addEventListener("pointermove", (e) => {
+        if (state.isComplete || e.pointerType !== "mouse") return;
+
+        const btnRect = cancelBtn.getBoundingClientRect();
+        const btnCenterX = btnRect.left + btnRect.width / 2;
+        const btnCenterY = btnRect.top + btnRect.height / 2;
+
+        const dx = e.clientX - btnCenterX;
+        const dy = e.clientY - btnCenterY;
+        const distance = Math.hypot(dx, dy);
+
+        // Proximity radius scales gently with button size
+        const triggerRadius = Math.max(btnRect.width * 0.72, 74);
+        if (distance < triggerRadius) {
+          triggerDodge(e.clientX, e.clientY);
+        }
+      });
+
+      // 3. Mobile touch near-miss detection inside arena
+      buttonArena.addEventListener("pointerdown", (e) => {
+        if (state.isComplete) return;
+        const btnRect = cancelBtn.getBoundingClientRect();
+        const expandedPad = 24;
+        const isNearButton =
+          e.clientX >= btnRect.left - expandedPad &&
+          e.clientX <= btnRect.right + expandedPad &&
+          e.clientY >= btnRect.top - expandedPad &&
+          e.clientY <= btnRect.bottom + expandedPad;
+
+        if (isNearButton) {
+          triggerDodge(e.clientX, e.clientY);
+        }
+      });
+
+      /* ========================================================================
+         Simulated File Processing Loop (100% Harmless Fake Progress)
+         ======================================================================== */
+      function startFakeProcessing() {
+        clearInterval(state.progressTimer);
+        state.progressTimer = setInterval(() => {
+          if (state.isComplete) return;
+
+          // Asymptotically approaches 99% without ever completing real work
+          if (state.progressValue < 92) {
+            state.progressValue += Math.floor(Math.random() * 4) + 1;
+          } else if (state.progressValue < 99) {
+            state.progressValue += 1;
+          } else {
+            state.progressValue = 72;
+          }
+
+          state.itemCount = Math.min(1279, state.itemCount + Math.floor(Math.random() * 35) + 12);
+          const fileLabel = FAKE_FILES[Math.floor(state.itemCount / 15) % FAKE_FILES.length];
+          const stageLabel = PROGRESS_STAGES[Math.min(
+            Math.floor((state.progressValue / 100) * PROGRESS_STAGES.length),
+            PROGRESS_STAGES.length - 1
+          )];
+
+          batchCounter.textContent = `Item ${state.itemCount.toLocaleString()} of 1,280`;
+          fakeFileName.textContent = fileLabel;
+          progressStage.textContent = stageLabel;
+          progressPercent.textContent = `${state.progressValue}%`;
+          progressFill.style.width = `${state.progressValue}%`;
+          progressBarRole.setAttribute("aria-valuenow", String(state.progressValue));
+        }, 1150);
+      }
+
+      function startAutoFinishTimer() {
+        clearTimeout(state.chaseTimeout);
+        state.chaseTimeout = setTimeout(() => {
+          if (!state.isComplete) {
+            completePrank();
+          }
+        }, AUTO_FINISH_SECONDS * 1000);
+      }
+
+      /* ========================================================================
+         Prank Completion & Pastel Confetti Celebration
+         ======================================================================== */
+      function completePrank() {
+        if (state.isComplete) return;
+        state.isComplete = true;
+
+        clearInterval(state.progressTimer);
+        clearTimeout(state.chaseTimeout);
+
+        const elapsedSeconds = state.firstInteractionTimestamp
+          ? Math.max(1.2, (performance.now() - state.firstInteractionTimestamp) / 1000)
+          : 4.5;
+
+        finalAttempts.textContent = String(Math.max(1, state.attempts));
+        finalTime.textContent = `${elapsedSeconds.toFixed(1)}s`;
+
+        activeView.classList.add("view-hidden");
+        revealView.classList.remove("view-hidden");
+
+        launchPastelConfetti();
+      }
+
+      function launchPastelConfetti() {
+        cancelAnimationFrame(state.confettiAnimId);
+        const ctx = confettiCanvas.getContext("2d");
+        if (!ctx) return;
+
+        const parent = confettiCanvas.parentElement;
+        confettiCanvas.width = parent.clientWidth || 480;
+        confettiCanvas.height = parent.clientHeight || 340;
+
+        const palette = ["#4A89DC", "#7C69C4", "#E8799B", "#2E8B6E", "#F59E0B"];
+        const pieces = Array.from({ length: 48 }, () => ({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 1.8 + Math.random() * 2.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14
+        }));
+
+        let frames = 0;
+        function render() {
+          frames += 1;
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.angle += p.spin;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(0, 1 - frames / 160);
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+
+          if (frames < 160) {
+            state.confettiAnimId = requestAnimationFrame(render);
+          } else {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+
+        render();
+      }
+
+      /* ========================================================================
+         Restart & Resize Handling
+         ======================================================================== */
+      function resetPrank() {
+        cancelAnimationFrame(state.confettiAnimId);
+        clearInterval(state.progressTimer);
+        clearTimeout(state.chaseTimeout);
+
+        state.attempts = 0;
+        state.isComplete = false;
+        state.lastDodgeTimestamp = 0;
+        state.firstInteractionTimestamp = null;
+        state.progressValue = 18;
+        state.itemCount = 14;
+
+        statusEmoji.textContent = "🗂️";
+        statusText.textContent = "Clearing Documents, Photos, and Downloads...";
+        statusBanner.classList.remove("teasing", "pop");
+        arenaHint.textContent = "Click Cancel to stop deletion immediately";
+
+        batchCounter.textContent = "Item 14 of 1,280";
+        fakeFileName.textContent = FAKE_FILES[0];
+        progressStage.textContent = PROGRESS_STAGES[0];
+        progressPercent.textContent = "18%";
+        progressFill.style.width = "18%";
+        progressBarRole.setAttribute("aria-valuenow", "18");
+
+        revealView.classList.add("view-hidden");
+        activeView.classList.remove("view-hidden");
+
+        requestAnimationFrame(() => {
+          centerButtonInitially();
+        });
+
+        startFakeProcessing();
+      }
+
+      restartBtn.addEventListener("click", resetPrank);
+
+      window.addEventListener("resize", () => {
+        if (!state.isComplete) {
+          if (state.attempts === 0) {
+            centerButtonInitially();
+          } else {
+            applyButtonPosition(state.btnX, state.btnY, 0, 1);
+          }
+        }
+      });
+
+      /* ========================================================================
+         Initialize on Load
+         ======================================================================== */
+      window.addEventListener("DOMContentLoaded", () => {
+        centerButtonInitially();
+        startFakeProcessing();
+      });
+    })();
+  </script>
+</body>
+</html>
