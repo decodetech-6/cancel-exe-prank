@@ -24,3 +24,6 @@ Once GitHub Pages is enabled on the `main` branch (`/` root), your site will be 
 ## Safety Note
 
 This project is strictly a harmless front-end browser simulation. It never reads, modifies, or deletes any files on your device or cloud account.
+## Author & Channel
+- **Made by DecodeTech** 
+- **YouTube:** https://youtube.com/@decodetech-6?si=2BIvna8Yi17fxctg
