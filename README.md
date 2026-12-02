@@ -14,7 +14,7 @@ A single-file, mobile-friendly interactive web simulation built with HTML, CSS, 
 
 Once GitHub Pages is enabled on the `main` branch (`/` root), your site will be available at:
 
-`https://<your-username>.github.io/<your-repository-name>/`
+`https://decodetech-6.github.io/cancel-exe-prank/`
 
 ## How to Run Locally
 
